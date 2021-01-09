@@ -11,10 +11,6 @@ event dispatcher service for easy data access and integration with external syst
 - MongoDB 3+
 - NPM and Node.JS
 
-## Documentation
-
-Documentation (work-in-progress) can be found in the `documentation` folder of the repository.
-
 ## Supported Integrations
 
 ### Electronic Laboratory Notebook
