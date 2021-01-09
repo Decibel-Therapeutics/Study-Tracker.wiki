@@ -1,5 +1,3 @@
-# Study Tracker
-
 Study Tracker makes the job of managing your team's research easier by providing a user-friendly web 
 application that serves as a single source-of-truth for your organization, and saves time by 
 integrating other required platforms, such as electronic laboratory notebooks (ELNs) and data file 
