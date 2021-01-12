@@ -4,6 +4,13 @@ This document explains how to configure the Study Tracker web and command line a
 
 - [Profiles](#profiles)
 - [Configuration Properties](#configuration-properties)
+  - [Data Source](#data-source)
+  - [Electronic Laboratory Notebook](#electronic-laboratory-notebook)
+  - [File Storage](#file-storage)
+  - [Study Metadata](#study-metadata)
+  - [Events](#events)
+  - [Amazon Web Services](#amazon-web-services)
+  - [Benchling](#benchling)
 
 ## Profiles
 
@@ -31,7 +38,7 @@ There are a few included application profiles that can be used to provide additi
 
 ## Configuration Properties
 
-### Data source
+### Data Source
 
 Study Tracker requires a connection to a MongoDB-compatible database. You must provide host information and user credentials for connecting to the server.
 
@@ -44,13 +51,13 @@ Study Tracker requires a connection to a MongoDB-compatible database. You must p
 | `db.port` | `27107` | Database host connection port |
 | `db.connectionString` | `mongodb://${db.host}:${db.port}` | URL used to connect to the database |
 
-### Electronic Laboratory Notebook (ELN)
+### Electronic Laboratory Notebook
 
 | Property | Default | Description |
 | -------- | ------- | ----------- |
 | `notebook.mode` | `none` | Sets the notebook software to be used, if needed. Options are `none` and `idbs`. |
 
-### Study File Storage
+### File Storage
 
 ##### Common
 
@@ -104,7 +111,7 @@ Study Tracker keeps track of various study lifecycle events, which are triggered
 | -------- | ------- | ----------- |
 | `aws.eventbridge.bus-name` | n/a | Nave of the EventBridge bus you would like to recieve Study Tracker events. |
 
-### Amazon Web Services (AWS)
+### Amazon Web Services
 
 Study Tracker can integrate directly with AWS services, including EventBridge, using the official AWS Java SDK. In order to connect to your services, you will have to provide a developer key and secret token.
 
