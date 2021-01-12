@@ -1,6 +1,11 @@
 This document explains how to configure the Study Tracker web and command line applications, the is accomplished primarily through the use of Spring Boot-compatible `.properties` files and application profiles.
 
-### Profiles
+## Contents
+
+- [Profiles](#profiles)
+- [Configuration Properties](#configuration-properties)
+
+## Profiles
 
 There are a few included application profiles that can be used to provide additional features or configuraions. These can be invoked in several ways:
 
@@ -24,7 +29,7 @@ There are a few included application profiles that can be used to provide additi
 | ------- | ----------- |
 | `example` | Populates the database with example data. WARNING: This will also wipe any existing data from the database. Intended for use with demo installations only. |
 
-### Configuration Properties
+## Configuration Properties
 
 ### Data source
 
