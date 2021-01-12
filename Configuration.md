@@ -39,12 +39,6 @@ Study Tracker requires a connection to a MongoDB-compatible database. You must p
 | `db.port` | `27107` | Database host connection port |
 | `db.connectionString` | `mongodb://${db.host}:${db.port}` | URL used to connect to the database |
 
-### Web Security
-
-| Property | Default | Description |
-| -------- | ------- | ----------- |
-| `security.mode` | `demo` | Sets the user authentication mechanism. Defaults to the `demo` mode, which creates a single user with the credentials: l/p: `demo`/`password`. Options: `demo`, `ldap` |
-
 ### Electronic Laboratory Notebook (ELN)
 
 | Property | Default | Description |
