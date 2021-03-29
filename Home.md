@@ -6,9 +6,9 @@ event dispatcher service for easy data access and integration with external syst
 
 ## Index
 
-- [Getting Started](Getting-Started.md)
-- [Configuration](Configuration.md)
-- [Deployment](Deployment.md)
+- [Getting Started](./Getting-Started)
+- [Configuration](./Configuration)
+- [Deployment](./Deployment)
 
 ## Contact
 

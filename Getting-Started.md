@@ -55,4 +55,4 @@
    
 ## Next steps
 
-For instructions on customizing your Study Tracker application, see the [configuration page](Configuration.md).
+For instructions on customizing your Study Tracker application, see the [configuration page](./Configuration).
