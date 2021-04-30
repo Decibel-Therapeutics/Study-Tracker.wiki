@@ -1,5 +1,3 @@
-# Events
-
 Capturing the changes that studies undergo over the course of their life is key to managing projects and preserving records for later reference. Study Tracker logs various study-altering events and their metadata in the `activity` collection of the database, as well as publishes this activity as events to internal or external event managers (such as [AWS EventBridge](https://aws.amazon.com/eventbridge/)). The publishing of events in real-time allows you to integrate Study Tracker with other applications, which it would otherwise be unable to directly interface. 
 
 Events publishing allows you to add to the core functionality of Study Tracker in a number of ways, including:

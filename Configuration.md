@@ -5,6 +5,7 @@ This document explains how to configure the Study Tracker web and command line a
 - [Profiles](#profiles)
 - [Configuration Properties](#configuration-properties)
   - [Data Source](#data-source)
+  - [Security and Authentication](#security-and-authentication)
   - [Electronic Laboratory Notebook](#electronic-laboratory-notebook)
   - [File Storage](#file-storage)
   - [Study Metadata](#study-metadata)
@@ -50,6 +51,12 @@ Study Tracker requires a connection to a MongoDB-compatible database. You must p
 | `db.name` | `study-tracker` | Database or schema name |
 | `db.port` | `27107` | Database host connection port |
 | `db.connectionString` | `mongodb://${db.host}:${db.port}` | URL used to connect to the database |
+
+### Security and Authentication
+
+| Property | Default | Description |
+| -------- | ------- | ----------- |
+| `sso.mode` | `none` | Sets the single sign-on method to be used. By default, no SSO is used. Options are `none` and `okta-saml` |  
 
 ### Electronic Laboratory Notebook
 
