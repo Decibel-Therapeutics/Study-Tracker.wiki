@@ -1,8 +1,8 @@
-Study Tracker makes the job of managing your team's research easier by providing a user-friendly web 
-application that serves as a single source-of-truth for your organization, and saves time by 
-integrating other required platforms, such as electronic laboratory notebooks (ELNs) and data file 
-storage systems. Study Tracker also includes a command line interface (CLI), a REST API, and an 
-event dispatcher service for easy data access and integration with external systems.
+Study Tracker makes the job of managing your team's research easier by providing a user-friendly web
+application that serves as a single source-of-truth for your organization. Save time by
+connecting with other required platforms, such as electronic laboratory notebooks (ELNs), data file
+storage systems, and team messaging services. Integrate Study Tracker with other platforms via an
+integrated REST API and event dispatcher service for sharing of data.
 
 ## Index
 
@@ -10,6 +10,7 @@ event dispatcher service for easy data access and integration with external syst
 - [Configuration](./Configuration)
 - [Deployment](./Deployment)
 - [Events](./Events)
+- [Security](./Security)
 
 ## Contact
 

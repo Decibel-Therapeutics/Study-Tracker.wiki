@@ -2,9 +2,10 @@ This document explains how to configure the Study Tracker web and command line a
 
 ## Contents
 
-- [Profiles](#profiles)
 - [Configuration Properties](#configuration-properties)
+  - [General](#general)
   - [Data Source](#data-source)
+  - [Email](#email)
   - [Security and Authentication](#security-and-authentication)
   - [Electronic Laboratory Notebook](#electronic-laboratory-notebook)
   - [File Storage](#file-storage)
@@ -12,36 +13,26 @@ This document explains how to configure the Study Tracker web and command line a
   - [Events](#events)
   - [Amazon Web Services](#amazon-web-services)
   - [Benchling](#benchling)
-
-## Profiles
-
-There are a few included application profiles that can be used to provide additional features or configuraions. These can be invoked in several ways:
-
-- Specifying active profiles in the `application.properties` file:
-
-  ```
-  spring.profiles.active=example,local
-  ```
-  
-- Specifying the desired profiles at runtime:
-
-  ```bash
-  // With maven
-  mvn spring-boot:run -Dspring-boot.run.profiles=example,local
-  
-  // Executable JAR
-  java -jar study-tracker.war --spring.profiles.active=example,local
-  ```
-
-| Profile | Description |
-| ------- | ----------- |
-| `example` | Populates the database with example data. WARNING: This will also wipe any existing data from the database. Intended for use with demo installations only. |
+  - [Okta](#okta)
 
 ## Configuration Properties
 
+Every Spring Boot application requires an `application.properties` file to be provided in the 
+`src/main/resources` directory. This file is used for configuring the application. An example file 
+is provided with Study Tracker, but you should create your own file and use the documentation here 
+to properly configure your application. Some of the below parameters have defaults preset, and values
+do not need to be provided, unless overriding the default.
+
+### General
+
+| Property | Default | Description |
+| -------- | ------- | ----------- |
+| `application.host-name` | `localhost` | Used when generating absolute URLs, such as in emails. This value should be the host name only, and not include the HTTP protocol or port number. Eg. www.myapp.com |
+| `server.port` | `8080` | Sets the port the application will run on. It is recommended to run the application on port 443 with SSL enabled in a production environment. |
+
 ### Data Source
 
-Study Tracker requires a connection to a MongoDB-compatible database. You must provide host information and user credentials for connecting to the server.
+Study Tracker requires a connection to a PostgreSQL database. You must provide host information and user credentials for connecting to the server.
 
 | Property | Default | Description |
 | -------- | ------- | ----------- |
@@ -49,20 +40,47 @@ Study Tracker requires a connection to a MongoDB-compatible database. You must p
 | `db.password` | `studytracker` | Database password |
 | `db.host` | `localhost` | Host name for your database |
 | `db.name` | `study-tracker` | Database or schema name |
-| `db.port` | `27107` | Database host connection port |
-| `db.connectionString` | `mongodb://${db.host}:${db.port}` | URL used to connect to the database |
+| `db.port` | `5432` | Database host connection port |
+
+### Email
+
+| Property | Default | Description |
+| -------- | ------- | ----------- |
+| `spring.mail.host` | n/a | Mail server host. |
+| `spring.mail.port` | n/a | Mail server port. |
+| `spring.mail.username` | n/a | User for logging into mail server. |
+| `spring.mail.password` | n/a | Password for mail server. |
+| `spring.mail.properties.mail.smtp.auth` | n/a | Set to `true` if mail server requires authentication. |
+| `spring.mail.properties.mail.smtp.starttls.enable` | n/a | Enables TLS for SMTP connection. Recommended. |
+| `email.outgoing-email-address` | Value of `spring.mail.username` | Email address to use as sender address in all outgoing emails. |
 
 ### Security and Authentication
+
+Configures security and authentication integrations. For more details, see the section on [Okta](#okta).
 
 | Property | Default | Description |
 | -------- | ------- | ----------- |
 | `sso.mode` | `none` | Sets the single sign-on method to be used. By default, no SSO is used. Options are `none` and `okta-saml` |  
 
-### Electronic Laboratory Notebook
+#### SSL
+
+Set these parameters when optionally running the application with SSL enabled. For more details, see the [Security](./Security) page.
 
 | Property | Default | Description |
 | -------- | ------- | ----------- |
-| `notebook.mode` | `none` | Sets the notebook software to be used, if needed. Options are `none` and `idbs`. |
+| `server.ssl.enabled` | `false` | Set to `true` to enable SSL. |
+| `server.ssl.key-store-type` | n/a | Set the keystore type to use to store certificates. This should be set to `PKCS12`. |
+| `server.ssl.key-alias` | n/a | Alias of the keystore you created. |
+| `server.ssl.key-store` | n/a | File name of the keystore. |
+| `server.ssl.key-store-password` | n/a | Password given when creating the keystore. |
+
+### Electronic Laboratory Notebook
+
+Configures integration with ELN services. For more information, see the section for [Benchling](#benchling).
+
+| Property | Default | Description |
+| -------- | ------- | ----------- |
+| `notebook.mode` | `none` | Sets the notebook software to be used, if needed. Options are `none` and `benchling`. |
 
 ### File Storage
 
@@ -138,3 +156,15 @@ Study Tracker can integrate directly with AWS services, including EventBridge, u
 | `benchling.eln.api.root-url` | n/a | Root URL of your Benchling tenant. |
 | `benchling.eln.api.root-entity` | n/a | Root entity ID. |
 | `benchling.eln.api.root-folder-url` | n/a | ID of the root folder in the project hierarchy. |
+
+### Okta
+
+| Property | Default | Description |
+| -------- | ------- | ----------- |
+| `sso.url` | n/a | URL for the application, as defined in the Okta dashboard. |
+| `saml.audience` | n/a | This should be the full host name of your application with the context path `/saml/metadata` appended to it. Eg. `https://myapp.com:8443/saml/metadata` |
+| `saml.idp` | n/a | Identity provider ID URL generated by Okta. |
+| `saml.metadata-url` | n/a | Metadata URL provided by Okta for your application. |
+| `saml.keystore.location` | n/a | File name of the JKS keystore used to store SAML certificates. |
+| `saml.keystore.alias` | n/a | Alias of the JKS keystore. |
+| `saml.keystore.password` | n/a | Password for the JKS keystore. |
